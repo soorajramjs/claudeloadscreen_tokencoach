@@ -1,0 +1,8 @@
+# personal usage data (prompt text, chat titles, limits): never commit
+data/
+__pycache__/
+*.pyc
+.env*
+# written by Claude Code when it loads the plugin
+plugin/.claude-plugin/types/
+plugin/tsconfig.json

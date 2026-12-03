@@ -1,0 +1,6 @@
+{
+  "name": "usage-home",
+  "version": "0.1.0",
+  "description": "Opens a pane with this machine's Claude Code token usage at the start of every chat",
+  "types": "./types/index.d.ts"
+}

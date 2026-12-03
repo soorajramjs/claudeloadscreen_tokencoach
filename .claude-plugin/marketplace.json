@@ -1,0 +1,7 @@
+{
+  "name": "claude-coach",
+  "owner": { "name": "Sooraj" },
+  "plugins": [
+    { "name": "usage-home", "source": "./plugin", "description": "Claude Coach: token usage, limit forecasts and a prompt coach, worked out on this computer" }
+  ]
+}
