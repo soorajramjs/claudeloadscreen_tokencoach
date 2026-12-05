@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#how-it-works">How it works</a> ·
+  <a href="#repos-that-fit-your-work">Repo picks</a> ·
   <a href="#what-you-get">What you get</a> ·
   <a href="#run-your-own">Run your own</a> ·
   <a href="docs/setup.md">Setup guide</a>
@@ -30,7 +31,7 @@
 
 I wanted to know where my Claude tokens go, and whether my weekly and 5-hour limits would last.
 
-Claude Coach is a pane in the Claude Code desktop app. It shows token usage on this computer, forecasts your limits, tells you when to start a fresh chat, and coaches your prompting from your own prompts.
+Claude Coach is a pane in the Claude Code desktop app. It shows token usage on this computer, forecasts your limits, tells you when to start a fresh chat, coaches your prompting from your own prompts, and points you to GitHub and Hugging Face repos that fit the work you've been doing.
 
 **It uses no tokens.** A small Python script reads the session files Claude Code already saves. Nothing is sent to Claude, and the pane never enters a chat's context.
 
@@ -69,6 +70,30 @@ The pane runs the scanner at chat start, on `/usage-home`, on Refresh, and after
 | Show | `plugin/hooks/register.tsx` | Draws the pane from one JSON summary |
 | Wait | `plugin/games/` | A reply past 10 s switches to the games; when it ends, back to the coach |
 
+### Repos that fit your work
+
+The coach doesn't just say "prompt better". It points you to an open repo or model that does part of the job, so Claude starts from something that exists instead of from scratch.
+
+1. **Tag each prompt by topic, locally.** The scanner checks every prompt for a few topics (music, image, game, writing) with simple word rules. It keeps only the tag, never your words.
+2. **Look at the last 30 days.** Topics that showed up recently decide what you see.
+3. **Match topics to repos.** Each topic has a GitHub or Hugging Face pick, with one line on how to use it in a chat.
+4. **Show up to 3** under "Worth using for what you're working on" in the pane.
+
+| If you've been working on | The pane suggests | So you can |
+|---|---|---|
+| Music, audio, songs | [Hugging Face audio models](https://huggingface.co/models?pipeline_tag=text-to-audio) | Start from an open audio model instead of building one |
+| Images, logos, posters | [Hugging Face image models](https://huggingface.co/models?pipeline_tag=text-to-image) | Have Claude call an open model rather than draw from scratch |
+| Games | [GitHub game-development projects](https://github.com/topics/game-development) | Point Claude at an open-source template and ask it to adapt it |
+| LinkedIn posts, blogs, copy | [awesome-claude-prompts](https://github.com/langgptai/awesome-claude-prompts) | Copy a ready-made role prompt |
+| Decks and slides | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills), [awesome-design-md](https://github.com/VoltAgent/awesome-design-md), [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Name a design skill or look in your first message |
+| Analysis | [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Have Claude pick a framework before it analyses |
+
+Decks and analysis come as **playbooks**: the pane counts how often you asked for them in 30 days, how often you named a design skill or framework, and gives you a line to paste into your next first message.
+
+Below that, a fixed **toolkit** is always there: Anthropic's prompting tutorial and courses, the Prompt Engineering Guide, awesome-claude-code, the official plugin directory, Superpowers and awesome-claude-skills.
+
+To add your own picks, edit the `TOPICS` list (the word rules) and the resources list in [`scanner/usage_scan.py`](scanner/usage_scan.py). Add a topic, a regex, and the repo it should point to.
+
 ## What you get
 
 | | |
@@ -80,6 +105,7 @@ The pane runs the scanner at chat start, on `/usage-home`, on Refresh, and after
 | **Keep going or start fresh** | Live context size for this chat, amber from 150k, red above 250k |
 | **Save tokens** | Specific items with numbers: chats to leave, unused connectors, one-word approvals |
 | **Prompt coach** | A technique of the day, habits found in your prompts with a "Try:", playbooks and a toolkit |
+| **Repo picks** | Up to 3 GitHub or Hugging Face repos matched to what you worked on in the last 30 days |
 | **Your prompts** | Counts, a style label, and what your prompts say about you. No quotes from your prompts |
 | **By model, by folder** | Last 30 days, side by side |
 | **Games while you wait** | Quick Sums and Desk Tennis. Best scores carry across chats |
